@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Analytics Dashboard - Professional Web Development Showcase for Clients</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ccfbf1, #f3f4f6);
+            color: #1f2937;
+            transition: background 0.5s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #0f766e, #1f2937);
+            color: #e5e7eb;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #14b8a6, #059669);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        header p a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header Controls */
+        .header-controls {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        #theme-toggle, #menu-toggle, #portfolio-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.3em;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        #portfolio-btn {
+            background: #f97316;
+            font-size: 1em;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        #theme-toggle:hover, #menu-toggle:hover, #portfolio-btn:hover {
+            background: #f97316;
+            transform: scale(1.1);
+        }
+
+        /* Sidebar Navigation */
+        nav {
+            width: 280px;
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            height: calc(100vh - 140px);
+            position: fixed;
+            top: 140px;
+            left: 0;
+            padding: 1.5rem;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        body.dark-mode nav {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        nav.collapsed {
+            transform: translateX(-100%);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 1rem 0;
+        }
+
+        nav ul li a {
+            color: #1f2937;
+            text-decoration: none;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        body.dark-mode nav ul li a {
+            color: #e5e7eb;
+        }
+
+        nav ul li a:hover {
+            background: rgba(20, 184, 166, 0.1);
+            transform: translateX(5px);
+        }
+
+        nav ul li a i {
+            margin-right: 0.8rem;
+            font-size: 1.2em;
+        }
+
+        /* Main Content */
+        main {
+            margin-left: 280px;
+            padding: 2rem;
+            transition: margin-left 0.3s ease;
+        }
+
+        main.full-width {
+            margin-left: 0;
+        }
+
+        /* KPI Cards */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body.dark-mode .kpi-card {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .kpi-card h3 {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-card p {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #14b8a6;
+        }
+
+        body.dark-mode .kpi-card p {
+            color: #2dd4bf;
+        }
+
+        .kpi-tooltip {
+            visibility: hidden;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2937;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+            z-index: 10;
+            transition: opacity 0.3s;
+        }
+
+        body.dark-mode .kpi-tooltip {
+            background: #4b5e8e;
+        }
+
+        .kpi-card:hover .kpi-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Charts Section */
+        .charts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transition: max-height 0.5s ease;
+            overflow: hidden;
+        }
+
+        .chart-card.collapsed {
+            max-height: 60px;
+        }
+
+        body.dark-mode .chart-card {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        .chart-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chart-card h3 i {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .chart-card.collapsed h3 i {
+            transform: rotate(180deg);
+        }
+
+        /* Data Table */
+        .table-container {
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        body.dark-mode .table-container {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode th, body.dark-mode td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(20, 184, 166, 0.1);
+            font-weight: 600;
+        }
+
+        body.dark-mode th {
+            background: rgba(45, 200, 180, 0.1);
+        }
+
+        tr:hover {
+            background: rgba(20, 184, 166, 0.05);
+        }
+
+        body.dark-mode tr:hover {
+            background: rgba(45, 200, 180, 0.05);
+        }
+
+        /* Filter and Search */
+        .filter-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: center;
+            position: relative;
+        }
+
+        input[type="text"], input[type="date"] {
+            padding: 0.8rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: border 0.3s, background 0.3s;
+        }
+
+        body.dark-mode input[type="text"], body.dark-mode input[type="date"] {
+            background: rgba(45, 55, 72, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+        }
+
+        #search-input {
+            position: relative;
+        }
+
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        body.dark-mode .suggestions {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        .suggestion-item {
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(20, 184, 166, 0.2);
+        }
+
+        button {
+            padding: 0.8rem 1.5rem;
+            background: #14b8a6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #0f766e;
+            transform: scale(1.05);
+        }
+
+        #refresh-btn.refreshing {
+            background: #f97316;
+        }
+
+        #export-btn {
+            margin-left: auto;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            display: none;
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar.active {
+            display: block;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            background: #14b8a6;
+            transition: width 2s ease;
+        }
+
+        .progress-fill.active {
+            width: 100%;
+        }
+
+        /* Welcome Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        body.dark-mode .modal-content {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        .modal-content h2 {
+            font-size: 1.8em;
+            margin-bottom: 1rem;
+        }
+
+        .modal-content p a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .modal-content p a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-content button {
+            margin-top: 1rem;
+            background: #f97316;
+        }
+
+        .modal-content button:hover {
+            background: #ea580c;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(240, 253, 250, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode footer {
+            background: rgba(45, 55, 72, 0.9);
+        }
+
+        footer a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                width: 100%;
+                height: auto;
+                position: fixed;
+                top: 140px;
+                transform: translateX(-100%);
+            }
+
+            nav.active {
+                transform: translateX(0);
+            }
+
+            main {
+                margin-left: 0;
+            }
+
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            .header-controls {
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Data Analytics Dashboard</h1>
+        <p>Built by WebWeaver | <a href="https://manu9553058301-netizen.github.io/Profile/" target="_blank">Visit my portfolio</a></p>
+        <div class="header-controls">
+            <button id="menu-toggle"><i class="fas fa-bars"></i></button>
+            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            <button id="portfolio-btn" title="Visit Portfolio"><i class="fas fa-briefcase"></i> Portfolio</button>
+        </div>
+    </header>
+
+    <nav class="collapsed">
+        <ul>
+            <li><a href="#kpis"><i class="fas fa-chart-bar"></i> KPIs</a></li>
+            <li><a href="#charts"><i class="fas fa-chart-line"></i> Charts</a></li>
+            <li><a href="#table"><i class="fas fa-table"></i> Data Table</a></li>
+            <li><a href="https://manu9553058301-netizen.github.io/Profile/" target="_blank"><i class="fas fa-briefcase"></i> My Portfolio</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="full-width">
+        <section id="kpis" class="kpi-container">
+            <div class="kpi-card">
+                <h3>Total Visitors</h3>
+                <p id="total-visitors" data-value="12345">0</p>
+                <span class="kpi-tooltip">Total unique visitors this month</span>
+            </div>
+            <div class="kpi-card">
+                <h3>Bounce Rate</h3>
+                <p id="bounce-rate" data-value="42">0%</p>
+                <span class="kpi-tooltip">Percentage of single-page visits</span>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg Session Time</h3>
+                <p id="avg-session" data-value="3:45">0:00</p>
+                <span class="kpi-tooltip">Average time spent per session</span>
+            </div>
+            <div class="kpi-card">
+                <h3>Conversion Rate</h3>
+                <p id="conversion-rate" data-value="5.2">0%</p>
+                <span class="kpi-tooltip">Percentage of goal completions</span>
+            </div>
+        </section>
+
+        <section id="charts" class="charts-container">
+            <div class="chart-card" data-id="lineChart">
+                <h3>Visitors Over Time <i class="fas fa-chevron-down"></i></h3>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-card" data-id="pieChart">
+                <h3>Traffic Sources <i class="fas fa-chevron-down"></i></h3>
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="chart-card" data-id="barChart">
+                <h3>Top Pages <i class="fas fa-chevron-down"></i></h3>
+                <canvas id="barChart"></canvas>
+            </div>
+        </section>
+
+        <section id="table">
+            <div class="filter-container">
+                <div style="position: relative;">
+                    <input type="text" id="search-input" placeholder="Search by page...">
+                    <div class="suggestions" id="suggestions"></div>
+                </div>
+                <input type="date" id="date-filter">
+                <button id="filter-btn">Filter</button>
+                <button id="refresh-btn">Refresh Data</button>
+                <button id="export-btn">Export to CSV</button>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Page</th>
+                            <th>Visitors</th>
+                            <th>Bounce Rate</th>
+                            <th>Avg Time</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal" id="welcome-modal">
+        <div class="modal-content">
+            <h2>Welcome to My Dashboard!</h2>
+            <p>Explore my analytics showcase and visit my portfolio at <a href="https://manu9553058301-netizen.github.io/Profile/" target="_blank">yourwebsite.com</a> for more projects.</p>
+            <button id="close-modal">Got It!</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 WebWeaver | <a href="https://manu9553058301-netizen.github.io/Profile/" target="_blank">Visit my portfolio</a></p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Dummy Data
+        let data = [
+            { page: '/home', visitors: 5000, bounce: 40, time: '4:00', date: '2025-09-01' },
+            { page: '/about', visitors: 3000, bounce: 45, time: '3:30', date: '2025-09-02' },
+            { page: '/contact', visitors: 2000, bounce: 50, time: '2:45', date: '2025-09-03' },
+            { page: '/blog', visitors: 1500, bounce: 35, time: '5:15', date: '2025-09-04' },
+            { page: '/services', visitors: 1000, bounce: 42, time: '3:00', date: '2025-09-05' }
+        ];
+
+        // Animated KPI Counters
+        function animateValue(element, start, end, duration, suffix = '') {
+            let startTime = null;
+            const step = (timestamp) => {
+                if (!startTime) startTime = timestamp;
+                const progress = Math.min((timestamp - startTime) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+                element.textContent = suffix === '%' ? `${value}%` : suffix === 'time' ? formatTime(value) : value.toLocaleString();
+                if (progress < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+        }
+
+        function formatTime(seconds) {
+            const min = Math.floor(seconds / 60);
+            const sec = seconds % 60;
+            return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+        }
+
+        function updateKPIs() {
+            const totalVisitors = data.reduce((sum, item) => sum + item.visitors, 0);
+            const avgBounce = (data.reduce((sum, item) => sum + item.bounce, 0) / data.length).toFixed(0);
+            const avgTime = 225; // 3:45 in seconds
+            const conversionRate = 5.2;
+
+            animateValue(document.getElementById('total-visitors'), 0, totalVisitors, 2000);
+            animateValue(document.getElementById('bounce-rate'), 0, avgBounce, 2000, '%');
+            animateValue(document.getElementById('avg-session'), 0, avgTime, 2000, 'time');
+            animateValue(document.getElementById('conversion-rate'), 0, conversionRate, 2000, '%');
+        }
+        updateKPIs();
+
+        // Populate Table
+        function populateTable(filteredData) {
+            const tbody = document.querySelector('#data-table tbody');
+            tbody.innerHTML = '';
+            filteredData.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.page}</td>
+                    <td>${item.visitors}</td>
+                    <td>${item.bounce}%</td>
+                    <td>${item.time}</td>
+                    <td>${item.date}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        populateTable(data);
+
+        // Charts
+        const ctxLine = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: data.map(d => d.date),
+                datasets: [{
+                    label: 'Visitors',
+                    data: data.map(d => d.visitors),
+                    borderColor: '#14b8a6',
+                    backgroundColor: 'rgba(20, 184, 166, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { 
+                    legend: { position: 'top' },
+                    tooltip: { backgroundColor: '#1f2937', titleColor: '#e5e7eb', bodyColor: '#e5e7eb' }
+                },
+                animation: { duration: 1000, easing: 'easeOutQuart' }
+            }
+        });
+
+        const ctxPie = document.getElementById('pieChart').getContext('2d');
+        const pieChart = new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: ['Organic', 'Direct', 'Referral', 'Social'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#14b8a6', '#f97316', '#facc15', '#6ee7b7']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { 
+                    legend: { position: 'bottom' },
+                    tooltip: { backgroundColor: '#1f2937', titleColor: '#e5e7eb', bodyColor: '#e5e7eb' }
+                },
+                animation: { duration: 1000, easing: 'easeOutQuart' }
+            }
+        });
+
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: data.map(d => d.page),
+                datasets: [{
+                    label: 'Visitors',
+                    data: data.map(d => d.visitors),
+                    backgroundColor: ctx => {
+                        const gradient = ctx.chart.ctx.createLinearGradient(0, 0, 0, ctx.chart.height);
+                        gradient.addColorStop(0, '#14b8a6');
+                        gradient.addColorStop(1, '#f97316');
+                        return gradient;
+                    }
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { 
+                    legend: { position: 'top' },
+                    tooltip: { backgroundColor: '#1f2937', titleColor: '#e5e7eb', bodyColor: '#e5e7eb' }
+                },
+                animation: { duration: 1000, easing: 'easeOutQuart' }
+            }
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            icon.classList.toggle('fa-moon');
+            icon.classList.toggle('fa-sun');
+        });
+
+        // Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const nav = document.querySelector('nav');
+        const main = document.querySelector('main');
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('collapsed');
+            nav.classList.toggle('active');
+            main.classList.toggle('full-width');
+        });
+
+        // Portfolio Button
+        document.getElementById('portfolio-btn').addEventListener('click', () => {
+            window.open('https://manu9553058301-netizen.github.io/Profile/', '_blank');
+        });
+
+        // Chart Collapse
+        document.querySelectorAll('.chart-card h3 i').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const card = toggle.closest('.chart-card');
+                card.classList.toggle('collapsed');
+            });
+        });
+
+        // Filter and Auto-Suggestions
+        const searchInput = document.getElementById('search-input');
+        const dateFilter = document.getElementById('date-filter');
+        const filterBtn = document.getElementById('filter-btn');
+        const suggestions = document.getElementById('suggestions');
+
+        searchInput.addEventListener('input', () => {
+            const term = searchInput.value.toLowerCase();
+            const pages = [...new Set(data.map(d => d.page))].filter(page => page.toLowerCase().includes(term));
+            suggestions.innerHTML = '';
+            if (term && pages.length) {
+                pages.forEach(page => {
+                    const item = document.createElement('div');
+                    item.classList.add('suggestion-item');
+                    item.textContent = page;
+                    item.addEventListener('click', () => {
+                        searchInput.value = page;
+                        suggestions.innerHTML = '';
+                        filterBtn.click();
+                    });
+                    suggestions.appendChild(item);
+                });
+            }
+        });
+
+        filterBtn.addEventListener('click', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedDate = dateFilter.value;
+
+            const filtered = data.filter(item => {
+                const matchesSearch = item.page.toLowerCase().includes(searchTerm);
+                const matchesDate = selectedDate ? item.date === selectedDate : true;
+                return matchesSearch && matchesDate;
+            });
+
+            populateTable(filtered);
+            suggestions.innerHTML = '';
+        });
+
+        // Refresh Data with Progress Bar
+        const refreshBtn = document.getElementById('refresh-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressFill = document.getElementById('progress-fill');
+        refreshBtn.addEventListener('click', () => {
+            refreshBtn.disabled = true;
+            refreshBtn.classList.add('refreshing');
+            refreshBtn.textContent = 'Refreshing...';
+            progressBar.classList.add('active');
+            progressFill.classList.add('active');
+
+            setTimeout(() => {
+                data = data.map(item => ({
+                    ...item,
+                    visitors: Math.floor(item.visitors * (1 + (Math.random() - 0.5) * 0.2)),
+                    bounce: Math.floor(item.bounce * (1 + (Math.random() - 0.5) * 0.2)),
+                }));
+                updateKPIs();
+                populateTable(data);
+                lineChart.data.datasets[0].data = data.map(d => d.visitors);
+                lineChart.data.labels = data.map(d => d.date);
+                barChart.data.datasets[0].data = data.map(d => d.visitors);
+                barChart.data.labels = data.map(d => d.page);
+                lineChart.update();
+                barChart.update();
+                refreshBtn.textContent = 'Refreshed!';
+                progressBar.classList.remove('active');
+                progressFill.classList.remove('active');
+                setTimeout(() => {
+                    refreshBtn.textContent = 'Refresh Data';
+                    refreshBtn.classList.remove('refreshing');
+                    refreshBtn.disabled = false;
+                }, 1000);
+            }, 2000);
+        });
+
+        // Export to CSV
+        const exportBtn = document.getElementById('export-btn');
+        exportBtn.addEventListener('click', () => {
+            let csv = 'Page,Visitors,Bounce Rate,Avg Time,Date\n';
+            data.forEach(item => {
+                csv += `${item.page},${item.visitors},${item.bounce}%,${item.time},${item.date}\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'analytics_data.csv';
+            link.click();
+        });
+
+        // Welcome Modal
+        const modal = document.getElementById('welcome-modal');
+        const closeModal = document.getElementById('close-modal');
+        modal.style.display = 'flex';
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
